@@ -10,7 +10,7 @@ Set these variables in an untracked `.env` file:
 - `User_URL` — base URL for the user service
 - `Cloud_Name`, `Cloud_Api_Key`, `Cloud_Api_Secret` — Cloudinary credentials
 - `REDIS_URL` — optional Redis connection URL
-- `PORT` — optional HTTP port (defaults to `5000`)
+- `PORT` — optional HTTP port (defaults to `5002`)
 
 ## Run
 

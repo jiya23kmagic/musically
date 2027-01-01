@@ -59,7 +59,7 @@ async function initDB() {
 
 app.use("/api/v1", adminRoutes);
 
-const port = process.env.PORT || 5000;
+const port = process.env.PORT || 5002;
 
 initDB()
   .then(() => {

@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"); */
+
+body {
+  @apply bg-black;
+  font-family: "Poppins", sans-serif;
+}
+
+.auth-input {
+  @apply w-full p-3 bg-gray-800 rounded-md border border-gray-700 focus:outline-none focus:border-gray-500;
+}
+
+.auth-btn {
+  @apply w-full bg-green-500 hover:bg-green-400 text-black font-semibold p-3 rounded-full cursor-pointer;
+}
+
+:root {
+  color: #f3f5f2;
+  background: #101311;
+  font-family: "Poppins", "Arial", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; color: #f3f5f2; }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #b7ee65; outline-offset: 3px; }
+
+.site-shell { min-height: 100vh; padding: 18px max(5vw, 22px) 112px; }
+.site-header { display: flex; align-items: center; gap: 42px; max-width: 1200px; margin: 0 auto; padding: 8px 0 25px; }
+.wordmark { font-size: 21px; font-weight: 800; letter-spacing: -1px; }
+.wordmark span { margin-left: 4px; color: #b7ee65; }
+.site-nav, .account-actions { display: flex; align-items: center; gap: 21px; }
+.site-nav { flex: 1; color: #adb4ae; font-size: 12px; }
+.site-nav a:hover, .account-actions a:hover { color: #b7ee65; }
+.account-actions { gap: 14px; font-size: 11px; }
+.account-name { max-width: 130px; overflow: hidden; color: #adb4ae; text-overflow: ellipsis; white-space: nowrap; }
+.quiet-button { padding: 7px 12px; border: 1px solid #303830; border-radius: 20px; background: transparent; color: #d5dad5; font-size: 10px; }
+.pill-link { padding: 8px 13px; border-radius: 20px; background: #b7ee65; color: #14180f; font-weight: 700; }
+.site-content { width: min(100%, 1120px); margin: 0 auto; }
+.welcome-panel { position: relative; min-height: 280px; padding: 42px 44px; overflow: hidden; border: 1px solid #2b382d; border-radius: 17px; background: radial-gradient(ellipse at 82% 45%, #334c35, #1d2b20 34%, #141a15 74%); }
+.welcome-panel::after { position: absolute; top: -90px; right: 7%; width: 310px; height: 310px; border: 1px solid #b7ee6533; border-radius: 50%; box-shadow: inset 0 0 35px #b7ee6510, 0 0 50px #b7ee6510; content: ""; }
+.kicker { color: #b5c3b4; font-size: 9px; font-weight: 700; letter-spacing: 1.8px; }
+.welcome-panel h1, .auth-panel h1, .album-detail h1 { margin: 13px 0; font-size: clamp(40px, 6vw, 62px); line-height: 1.02; letter-spacing: -3px; }
+.welcome-panel h1 em, .auth-panel h1 em { color: #b7ee65; font-style: normal; }
+.welcome-panel p { color: #b6c0b7; font-size: 12px; }
+.primary-button { display: inline-flex; align-items: center; justify-content: center; min-height: 39px; padding: 0 17px; border: 0; border-radius: 24px; background: #b7ee65; color: #13170e; font-size: 11px; font-weight: 700; }
+.primary-button:hover { background: #c9f68b; }
+.primary-button:disabled { cursor: progress; opacity: .7; }
+.content-section { margin: 32px 0; }
+.section-title h2, .content-section h1 { margin: 5px 0 16px; font-size: 23px; letter-spacing: -.8px; }
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px; }
+.album-card { min-width: 0; padding: 11px; border: 1px solid #232923; border-radius: 11px; background: #171b18; transition: background .2s, transform .2s; }
+.album-card:hover { transform: translateY(-2px); background: #202620; }
+.album-card img { width: 100%; aspect-ratio: 1; border-radius: 7px; object-fit: cover; background: #202820; }
+.album-card strong, .album-card span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.album-card strong { margin-top: 10px; font-size: 12px; }
+.album-card span { margin-top: 4px; color: #939c94; font-size: 10px; }
+.song-list { display: grid; gap: 4px; }
+.song-row { display: flex; width: 100%; min-width: 0; align-items: center; gap: 12px; padding: 8px 11px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #e8ebe8; text-align: left; }
+.song-row:hover { border-color: #29312a; background: #191e1a; }
+.song-row img { width: 42px; height: 42px; flex: 0 0 auto; border-radius: 5px; object-fit: cover; background: #222a23; }
+.song-row > span:nth-child(2) { min-width: 0; flex: 1; }
+.song-row strong, .song-row small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.song-row strong { font-size: 11px; }
+.song-row small { margin-top: 4px; color: #939c94; font-size: 10px; }
+.song-play { color: #b7ee65; font-size: 13px; }
+.muted-copy { color: #929a93; font-size: 12px; }
+.muted-copy a { color: #b7ee65; }
+.notice { padding: 11px 13px; border: 1px solid #5a4940; border-radius: 7px; background: #261e1a; color: #f2c5a5; font-size: 11px; }
+.empty-panel { padding: 70px 20px; text-align: center; }
+.empty-panel a { color: #b7ee65; font-size: 12px; }
+.album-detail { padding-top: 18px; }
+.album-hero { display: flex; align-items: end; gap: 24px; margin: 10px 0 30px; }
+.album-hero img { width: clamp(120px, 22vw, 210px); aspect-ratio: 1; border-radius: 12px; object-fit: cover; background: #202820; }
+.album-hero h1 { margin: 8px 0; font-size: clamp(30px, 5vw, 48px); }
+.album-hero p { color: #a4ada5; font-size: 12px; }
+.auth-panel { width: min(100%, 400px); margin: 40px auto; padding: 26px; border: 1px solid #29312a; border-radius: 14px; background: #151a16; }
+.auth-panel h1 { margin-bottom: 20px; font-size: 43px; }
+.auth-form { display: grid; gap: 13px; }
+.auth-form h2 { margin: 0; font-size: 17px; }
+.auth-form label { display: grid; gap: 6px; color: #c1c9c1; font-size: 10px; }
+.auth-form input { width: 100%; min-height: 38px; padding: 9px 11px; border: 1px solid #343d35; border-radius: 6px; background: #0e120f; color: white; font-size: 12px; }
+.auth-form input[type="file"] { padding: 8px; }
+.auth-form .primary-button { margin-top: 4px; }
+.mini-player { position: fixed; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; padding: 10px max(5vw, 22px); border-top: 1px solid #283029; background: #111512ed; backdrop-filter: blur(14px); }
+.mini-track { display: flex; min-width: 0; align-items: center; gap: 10px; }
+.mini-track img { width: 45px; height: 45px; border-radius: 5px; object-fit: cover; }
+.mini-track span { display: grid; gap: 4px; min-width: 0; }
+.mini-track strong, .mini-track small { max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-track strong { font-size: 10px; }
+.mini-track small { color: #909890; font-size: 9px; }
+.mini-controls { display: flex; align-items: center; gap: 15px; }
+.mini-controls button { display: grid; place-items: center; width: 30px; height: 30px; border: 0; background: transparent; color: #a8b0a8; font-size: 20px; }
+.mini-controls .mini-play { border-radius: 50%; background: #f3f5f2; color: #121612; font-size: 12px; }
+.admin-panel { max-width: 800px; margin-right: auto; margin-left: auto; }
+.admin-forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.loading-screen { display: grid; min-height: 100vh; place-content: center; justify-items: center; color: #aab4aa; font-size: 12px; }
+.loading-mark { width: 25px; height: 25px; border: 3px solid #313d32; border-top-color: #b7ee65; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 620px) {
+  .site-shell { padding: 12px 16px 98px; }
+  .site-header { flex-wrap: wrap; gap: 12px; padding-bottom: 18px; }
+  .site-nav { order: 3; flex-basis: 100%; gap: 18px; padding-top: 6px; }
+  .account-actions { margin-left: auto; }
+  .account-name { display: none; }
+  .welcome-panel { min-height: 240px; padding: 30px 22px; }
+  .welcome-panel h1 { font-size: 44px; }
+  .welcome-panel::after { right: -190px; opacity: .65; }
+  .admin-forms { grid-template-columns: 1fr; }
+  .album-hero { align-items: center; gap: 16px; }
+  .album-hero p { font-size: 10px; }
+  .mini-player { min-height: 68px; padding: 8px 16px; }
+}
