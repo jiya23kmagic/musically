@@ -120,3 +120,44 @@ npm audit --prefix frontend
 ```
 
 The builds, frontend lint, and dependency audits were verified locally. Full authenticated catalog/upload flows require working MongoDB, Neon, and Cloudinary credentials (and Redis if caching is enabled); no service `.env` files are included in this repository.
+
+## Deploy
+
+GitHub Pages hosts only the static frontend. The APIs and data stores must be hosted separately. This repo includes `.github/workflows/deploy-pages.yml`; after all three API URL variables are set, it builds `frontend` and publishes it to Pages on pushes to `main` or a manual workflow run. Until then, the workflow safely skips deployment.
+
+### Deploy the APIs and data services
+
+One workable setup is Railway for the three Node services, with MongoDB Atlas, Neon, Upstash Redis, and Cloudinary as managed services:
+
+1. Create a Railway project and add this GitHub repo as **three separate services**. Set each service's root directory to `user service`, `song service`, or `admin service`. Set build command to `npm ci && npm run build` and start command to `npm start`.
+2. In MongoDB Atlas, create a database user and database. Add a network access rule restricted to the Railway service's outbound IP range where available. Set Railway user-service variables `MONGO_URI` and `JWT_SEC`. `PORT` is supplied by Railway.
+3. Create a Neon Postgres project. Set `DB_URL` on both the song and admin Railway services to its connection string.
+4. Create an Upstash Redis database and set `REDIS_URL` on the song and admin services. Redis is optional; the services run without it.
+5. Create a Cloudinary account and set `Cloud_Name`, `Cloud_Api_Key`, and `Cloud_Api_Secret` on the admin service.
+6. Generate a public Railway domain for each API. Set the admin service's `User_URL` to the user service's public base URL (without `/api/v1`). Confirm the admin service is on port `5002` or use Railway's injected `PORT`.
+7. Once all three APIs are live, copy their HTTPS base URLs (without `/api/v1`) for the Pages configuration below.
+
+The admin service creates the Neon `albums` and `songs` tables when it starts. New user accounts have the `user` role by default; change an account's role in MongoDB to `admin` to use catalog-management routes.
+
+### Configure and publish the frontend
+
+In the GitHub repo, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source. Then open **Settings → Secrets and variables → Actions → Variables** and add these repository variables:
+
+| Variable | Value |
+| --- | --- |
+| `USER_SERVICE_URL` | HTTPS base URL for the user service |
+| `SONG_SERVICE_URL` | HTTPS base URL for the song service |
+| `ADMIN_SERVICE_URL` | HTTPS base URL for the admin service |
+
+Push to `main` or run **Deploy frontend to GitHub Pages** from the **Actions** tab. The workflow skips deployment until all three API URL variables are set. On success, the site URL is shown in the workflow's `github-pages` deployment environment. Frontend API URLs are public configuration, not secrets; keep database credentials and Cloudinary secrets only in Railway's service variables.
+
+### End-to-end smoke check after deployment
+
+Open the Pages URL and verify:
+
+1. The home page loads album and song data from the song service.
+2. Register and log in; verify the user service responds and the profile stays signed in after a refresh.
+3. Promote the account to `admin` in MongoDB, then open `/admin/dashboard` and upload an album and a song. Check that media appears in Cloudinary and catalog rows appear in Neon.
+4. Open an album and song, and verify catalog updates appear after Redis cache invalidation.
+
+GitHub Pages cannot run the APIs or connect directly to MongoDB/Redis. If the hosted APIs are unavailable, check Railway logs and service variables first; if direct links to nested frontend routes return 404, verify the Pages workflow deployed `frontend/dist/404.html`.
